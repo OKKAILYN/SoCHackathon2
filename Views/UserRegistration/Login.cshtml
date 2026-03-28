@@ -1,0 +1,39 @@
+﻿@model SoCHackathon.Models.User
+
+<h1>Login to Your Account</h1>
+
+<h4>User</h4>
+<form asp-controller="UserRegistration" asp-action="Login" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <label asp-for="Username"></label>
+    <input asp-for="Username" class="form-control" />
+    <span asp-validation-for="Username" class="text-danger"></span>
+
+
+    <label asp-for="Email"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+
+
+    <label asp-for="Password"></label>
+    <input asp-for="Password" type="password" class="form-control" />
+    <span asp-validation-for="Password" class="text-danger"></span>
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div>
+            <p style="color:red;">Invalid login.</p>
+        </div>
+    }
+
+    <button type="submit" class="btn btn-primary mt-3">Login</button>
+
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+            <a asp-controller="UserRegistration" asp-action="CreateAccount" class="btn btn-primary mt-3">
+                Create a New Account
+            </a>
+    }
+</form>
